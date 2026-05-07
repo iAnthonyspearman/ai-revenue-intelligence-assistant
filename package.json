@@ -1,0 +1,27 @@
+{
+  "name": "ai-revenue-intelligence-assistant",
+  "version": "1.0.0",
+  "description": "AI Revenue Intelligence Assistant - turns customer conversations into deal intelligence and revenue actions.",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "deploy": "vercel --prod"
+  },
+  "keywords": [
+    "ai",
+    "sales",
+    "revenue-intelligence",
+    "crm",
+    "openai",
+    "vercel"
+  ],
+  "author": "Anthony Spearman",
+  "license": "MIT",
+  "dependencies": {
+    "@vercel/node": "^5.5.16",
+    "openai": "^6.9.1"
+  },
+  "devDependencies": {
+    "vercel": "^48.8.2"
+  }
+}
