@@ -3461,5 +3461,54 @@ John Doe`,
 })();
 </script>
 
+
+<script id="scroll-demo-fix">
+(() => {
+  function scrollToDealWorkspace() {
+    const target =
+      document.getElementById("inputPanel") ||
+      document.querySelector(".workspace") ||
+      document.getElementById("salesNotes");
+
+    if (target) {
+      setTimeout(() => {
+        target.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }, 250);
+    }
+  }
+
+  function scrollToResults() {
+    const target =
+      document.getElementById("results") ||
+      document.querySelector(".output-panel");
+
+    if (target) {
+      setTimeout(() => {
+        target.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }, 1200);
+    }
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const demoBtn = document.getElementById("loadDemoBtn");
+    const analyzeBtn = document.getElementById("analyzeBtn");
+
+    if (demoBtn) {
+      demoBtn.addEventListener("click", scrollToDealWorkspace);
+    }
+
+    if (analyzeBtn) {
+      analyzeBtn.addEventListener("click", scrollToResults);
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
