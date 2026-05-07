@@ -3056,5 +3056,410 @@ John Doe`,
     document.getElementById("forceRejectDealBtn")?.addEventListener("click", forceRejectedDeal);
 
   </script>
+
+<script id="rescue-controller">
+(() => {
+  const $ = (id) => document.getElementById(id);
+
+  const demo = {
+    companyName: "Meridian Health Partners",
+    contactName: "Dana Mitchell, VP of Operations",
+    dealValue: "$185,000 annual platform contract",
+    repQuestion: "What should the sales team do next to move this deal forward?",
+    salesNotes: `Meridian Health Partners is trying to reduce manual coordination between 18 outpatient clinics.
+
+Pain points:
+- Managers spend too much time searching across notes and emails.
+- Compliance reminders are inconsistent.
+- Regional directors lack a clear risk view.
+- Meetings do not always turn into assigned action items.
+
+Buying signals:
+- Dana asked if a pilot could be ready within 30 days.
+- She asked about CRM integration.
+- She requested an executive summary for the COO.
+- She said saving managers 5 to 10 hours weekly would get leadership attention.
+
+Objections:
+- Budget is not fully approved.
+- IT needs to review data handling.
+- They want proof AI answers are grounded.
+
+Decision process:
+Dana is the champion. COO signs budget. IT reviews security.`
+  };
+
+  const analysis = {
+    score: 87,
+    label: "Strong deal momentum",
+    stage: "Qualified / Proposal Ready",
+    risk: "Medium",
+    pipeline: "Move into pilot or proposal conversation",
+    next: "Send a recap with a 30-day pilot plan, proof controls, CRM-note examples, and ask for a joint meeting with the COO and IT lead.",
+    pain: [
+      "Managers lose time searching across spreadsheets, emails, and vendor portals.",
+      "Compliance reminders are inconsistent across clinics.",
+      "Regional leaders need clearer risk visibility.",
+      "Meetings are not consistently converted into assigned action items."
+    ],
+    signals: [
+      "The customer asked about a 30-day pilot.",
+      "The customer asked about CRM integration.",
+      "The buyer requested an executive summary for leadership.",
+      "The customer connected the solution to measurable time savings."
+    ],
+    objections: [
+      "Budget approval is still pending.",
+      "IT security review is required.",
+      "The customer wants proof that AI outputs are grounded.",
+      "Leadership alignment still needs to happen."
+    ],
+    crm: `Account: Meridian Health Partners
+Contact: Dana Mitchell, VP of Operations
+Deal Value: $185,000 annual platform contract
+Stage: Qualified / Proposal Ready
+Deal Health: 87%
+
+Summary:
+Customer needs a better way to reduce manual coordination across 18 clinics and turn operational notes into tasks, risk visibility, and leadership-ready summaries.
+
+Risks:
+Budget approval, IT review, and proof of grounded AI outputs.
+
+Next Step:
+Send pilot recap and schedule a meeting with Dana, COO, and IT lead.`,
+    email: `Subject: Meridian Health Partners - 30-Day AI Revenue Intelligence Pilot
+
+Hi Dana,
+
+Thank you for the conversation. Based on what you shared, the strongest next step is a focused 30-day pilot with three clinics.
+
+The pilot can show how the system turns meeting notes and operational updates into grounded summaries, CRM-ready notes, risk flags, and assigned action items.
+
+Would next week work for a 30-minute pilot planning call?
+
+Best,
+John Doe`,
+    summary: "Meridian Health Partners is a strong opportunity because the customer has clear pain, a business champion, measurable value, and interest in a fast pilot. The next move is to reduce risk and convert the conversation into a leadership-ready pilot proposal."
+  };
+
+  function setText(id, value) {
+    const el = $(id);
+    if (el) el.textContent = value;
+  }
+
+  function setValue(id, value) {
+    const el = $(id);
+    if (el) el.value = value;
+  }
+
+  function renderList(id, items) {
+    const el = $(id);
+    if (!el) return;
+    el.innerHTML = "";
+    items.forEach((item) => {
+      const li = document.createElement("li");
+      li.textContent = item;
+      el.appendChild(li);
+    });
+  }
+
+  function showResults() {
+    $("emptyState")?.classList.add("hidden");
+    $("loadingState")?.classList.add("hidden");
+    $("results")?.classList.remove("hidden");
+  }
+
+  function showLoadingThenRender() {
+    $("emptyState")?.classList.add("hidden");
+    $("results")?.classList.add("hidden");
+    $("loadingState")?.classList.remove("hidden");
+
+    setText("heroStatus", "Analyzing Live");
+    setText("orbitText", "Scanning Deal");
+
+    setTimeout(() => {
+      setText("dealHealthScore", `${analysis.score}%`);
+      setText("dealHealthLabel", analysis.label);
+      setText("opportunityStage", analysis.stage);
+      setText("riskLevel", analysis.risk);
+      setText("pipelineStatus", analysis.pipeline);
+      setText("nextBestAction", analysis.next);
+      setText("crmNote", analysis.crm);
+      setText("followUpEmail", analysis.email);
+      setText("executiveSummary", analysis.summary);
+
+      renderList("painPoints", analysis.pain);
+      renderList("buyingSignals", analysis.signals);
+      renderList("objections", analysis.objections);
+
+      const tasks = $("taskBoard");
+      if (tasks) {
+        tasks.innerHTML = `
+          <div class="task"><strong>Send pilot recap email</strong><div class="task-meta"><span>Owner: Account Owner</span><span>Priority: High</span><span>Status: Ready</span></div></div>
+          <div class="task"><strong>Prepare COO executive summary</strong><div class="task-meta"><span>Owner: Revenue Team</span><span>Priority: High</span><span>Status: Next</span></div></div>
+          <div class="task"><strong>Create IT/security talking points</strong><div class="task-meta"><span>Owner: Solutions Engineer</span><span>Priority: Medium</span><span>Status: Needs Review</span></div></div>
+        `;
+      }
+
+      const timeline = $("salesTimeline");
+      if (timeline) {
+        timeline.innerHTML = `
+          <div class="timeline-item"><strong>Today</strong><p>Send recap email with pilot proposal.</p></div>
+          <div class="timeline-item"><strong>Next 3 Days</strong><p>Share executive summary and risk controls.</p></div>
+          <div class="timeline-item"><strong>Next Week</strong><p>Run joint meeting with champion, COO, and IT lead.</p></div>
+        `;
+      }
+
+      setText("heroStatus", "Revenue Actions Ready");
+      setText("orbitText", "Report Built");
+      showResults();
+    }, 900);
+  }
+
+  function loadDemo() {
+    setValue("companyName", demo.companyName);
+    setValue("contactName", demo.contactName);
+    setValue("dealValue", demo.dealValue);
+    setValue("repQuestion", demo.repQuestion);
+    setValue("salesNotes", demo.salesNotes);
+
+    $("emptyState")?.classList.remove("hidden");
+    $("loadingState")?.classList.add("hidden");
+    $("results")?.classList.add("hidden");
+
+    setText("heroStatus", "Demo Loaded");
+    setText("orbitText", "Inputs Ready");
+  }
+
+  function runRevenue() {
+    const hasInput =
+      $("companyName")?.value.trim() ||
+      $("contactName")?.value.trim() ||
+      $("dealValue")?.value.trim() ||
+      $("salesNotes")?.value.trim() ||
+      $("repQuestion")?.value.trim();
+
+    if (!hasInput) {
+      alert("Add any deal information first, or click Load Premium Demo.");
+      return;
+    }
+
+    showLoadingThenRender();
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    $("loadDemoBtn")?.addEventListener("click", loadDemo);
+    $("analyzeBtn")?.addEventListener("click", runRevenue);
+  });
+
+  $("loadDemoBtn")?.addEventListener("click", loadDemo);
+  $("analyzeBtn")?.addEventListener("click", runRevenue);
+})();
+</script>
+
+
+<script id="decision-button-rescue">
+(() => {
+  const $ = (id) => document.getElementById(id);
+
+  function setText(id, value) {
+    const el = $(id);
+    if (el) el.textContent = value;
+  }
+
+  function renderList(id, items) {
+    const el = $(id);
+    if (!el) return;
+    el.innerHTML = "";
+    items.forEach((item) => {
+      const li = document.createElement("li");
+      li.textContent = item;
+      el.appendChild(li);
+    });
+  }
+
+  function setPipeline(stage) {
+    const stages = {
+      Lead: $("stageLead"),
+      Qualified: $("stageQualified"),
+      Proposal: $("stageProposal"),
+      Decision: $("stageDecision"),
+      Closed: $("stageClosed")
+    };
+
+    const order = ["Lead", "Qualified", "Proposal", "Decision", "Closed"];
+
+    Object.values(stages).forEach((el) => {
+      if (!el) return;
+      el.classList.remove("done", "active");
+    });
+
+    const activeIndex = order.indexOf(stage);
+
+    order.forEach((name, index) => {
+      if (!stages[name]) return;
+      if (index < activeIndex) stages[name].classList.add("done");
+      if (index === activeIndex) stages[name].classList.add("active");
+    });
+  }
+
+  function moveToDecision() {
+    setPipeline("Decision");
+
+    setText("heroStatus", "Decision Review Active");
+    setText("orbitText", "Buyer Review");
+    setText("pipelineStatus", "Decision Review: final approval path is being checked.");
+    setText("nextBestAction", "Confirm the final approval owner, signature path, budget status, timeline, and remaining objections.");
+
+    const result = $("decisionResultMini");
+    if (result) {
+      result.innerHTML = `
+        <strong>Moved to Decision Review</strong>
+        The buyer is now in final review. Approval owner, signature path, budget status, timing, and blockers are being checked.
+      `;
+    }
+
+    renderList("decisionList", [
+      "Confirm the final approval owner.",
+      "Confirm approval date and signature path.",
+      "Review budget, legal, security, timing, and final objections."
+    ]);
+
+    renderList("closedList", [
+      "If approved, activate closed-deal handoff.",
+      "If blocked, create a focused rework plan.",
+      "If delayed, set a dated mutual action plan."
+    ]);
+  }
+
+  function approveClosed() {
+    setPipeline("Closed");
+
+    setText("heroStatus", "Closed Complete");
+    setText("orbitText", "Handoff Ready");
+    setText("pipelineStatus", "Closed: onboarding and customer success handoff generated.");
+    setText("riskLevel", "Post-Close Delivery Risk");
+    setText("nextBestAction", "Send closed confirmation, schedule kickoff, assign onboarding owners, and transfer CRM intelligence to customer success.");
+
+    const result = $("decisionResultMini");
+    if (result) {
+      result.innerHTML = `
+        <strong>Deal Closed</strong>
+        The buyer approved. The system is ready to trigger handoff, kickoff, onboarding, and customer success follow-up.
+      `;
+    }
+
+    renderList("decisionList", [
+      "Buyer approved the deal.",
+      "Confirm signed agreement and kickoff date.",
+      "Move deal stage to Closed."
+    ]);
+
+    renderList("closedList", [
+      "Create customer success handoff.",
+      "Schedule kickoff meeting.",
+      "Assign onboarding tasks.",
+      "Track adoption, renewal, and expansion signals."
+    ]);
+
+    const tasks = $("taskBoard");
+    if (tasks) {
+      tasks.innerHTML = `
+        <div class="task"><strong>Send closed confirmation email</strong><div class="task-meta"><span>Owner: Account Owner</span><span>Priority: High</span><span>Status: Ready</span></div></div>
+        <div class="task"><strong>Schedule kickoff meeting</strong><div class="task-meta"><span>Owner: Customer Success</span><span>Priority: High</span><span>Status: Next</span></div></div>
+        <div class="task"><strong>Create onboarding checklist</strong><div class="task-meta"><span>Owner: Implementation Team</span><span>Priority: High</span><span>Status: In Progress</span></div></div>
+        <div class="task"><strong>Transfer CRM intelligence to handoff</strong><div class="task-meta"><span>Owner: Revenue Ops</span><span>Priority: Medium</span><span>Status: Ready</span></div></div>
+      `;
+    }
+
+    const timeline = $("salesTimeline");
+    if (timeline) {
+      timeline.innerHTML = `
+        <div class="timeline-item"><strong>Today</strong><p>Send closed confirmation and kickoff options.</p></div>
+        <div class="timeline-item"><strong>Next 48 Hours</strong><p>Complete customer success handoff and assign onboarding owners.</p></div>
+        <div class="timeline-item"><strong>Week 1</strong><p>Run kickoff meeting and confirm success metrics.</p></div>
+        <div class="timeline-item"><strong>First 30 Days</strong><p>Track adoption, value realization, renewal signals, and expansion opportunities.</p></div>
+      `;
+    }
+  }
+
+  function declineRework() {
+    setPipeline("Decision");
+
+    setText("heroStatus", "Rework Active");
+    setText("orbitText", "Blocker Review");
+    setText("pipelineStatus", "Rework Active: address blocker before advancing.");
+    setText("riskLevel", "High");
+    setText("nextBestAction", "Ask what prevented approval, document the blocker, send a targeted value recap, and set a future follow-up date.");
+
+    const result = $("decisionResultMini");
+    if (result) {
+      result.innerHTML = `
+        <strong>Deal Needs Rework</strong>
+        The buyer declined or paused. The system now captures the blocker, updates CRM, and creates a rework follow-up plan.
+      `;
+    }
+
+    renderList("decisionList", [
+      "Buyer said no for now.",
+      "Capture the exact blocker.",
+      "Keep deal in rework."
+    ]);
+
+    renderList("closedList", [
+      "Update CRM with blocker reason.",
+      "Send targeted value recap.",
+      "Create future follow-up task.",
+      "Move deal to rework."
+    ]);
+
+    const tasks = $("taskBoard");
+    if (tasks) {
+      tasks.innerHTML = `
+        <div class="task"><strong>Capture reason for no decision</strong><div class="task-meta"><span>Owner: Account Owner</span><span>Priority: High</span><span>Status: Ready</span></div></div>
+        <div class="task"><strong>Send targeted value recap</strong><div class="task-meta"><span>Owner: Sales Team</span><span>Priority: High</span><span>Status: Next</span></div></div>
+        <div class="task"><strong>Create re-engagement follow-up</strong><div class="task-meta"><span>Owner: Revenue Ops</span><span>Priority: Medium</span><span>Status: Ready</span></div></div>
+        <div class="task"><strong>Update CRM with blocker reason</strong><div class="task-meta"><span>Owner: Account Owner</span><span>Priority: Medium</span><span>Status: Ready</span></div></div>
+      `;
+    }
+
+    const timeline = $("salesTimeline");
+    if (timeline) {
+      timeline.innerHTML = `
+        <div class="timeline-item"><strong>Today</strong><p>Ask for the exact reason the deal was not approved.</p></div>
+        <div class="timeline-item"><strong>Next 3 Days</strong><p>Send value recap addressing the blocker.</p></div>
+        <div class="timeline-item"><strong>Next 30 Days</strong><p>Re-engage with updated proof, timing, or adjusted scope.</p></div>
+        <div class="timeline-item"><strong>Future Window</strong><p>Move back into qualified pipeline if buyer readiness returns.</p></div>
+      `;
+    }
+  }
+
+  function bindDecisionButtons() {
+    const buttons = [...document.querySelectorAll("button")];
+
+    buttons.forEach((btn) => {
+      const label = btn.textContent.trim().toLowerCase();
+
+      if (label.includes("move to decision")) {
+        btn.onclick = moveToDecision;
+      }
+
+      if (label.includes("approve") || label.includes("yes")) {
+        btn.onclick = approveClosed;
+      }
+
+      if (label.includes("decline") || label.includes("no") || label.includes("rework")) {
+        btn.onclick = declineRework;
+      }
+    });
+  }
+
+  window.addEventListener("DOMContentLoaded", bindDecisionButtons);
+  setTimeout(bindDecisionButtons, 700);
+  setTimeout(bindDecisionButtons, 1500);
+})();
+</script>
+
 </body>
 </html>
